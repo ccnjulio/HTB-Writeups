@@ -6,9 +6,27 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-| Machine | OS | Difficulty | Date | Link |
-|---------|----|------------|------|------|
-| Cap | Linux | Easy | 2026-12-02 | [Write-up](Easy/Cap/README.md) |
+**Total: 1** · 🟢 Easy: 1 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+
+Click a machine name to open its write-up.
+
+### 🟢 Easy
+
+| Machine | OS | Date | Key techniques |
+|---------|----|------|----------------|
+| [Cap](Easy/Cap/README.md) | Linux | 2026-12-02 | IDOR, PCAP analysis, Linux capabilities |
+
+### 🟡 Medium
+
+_Coming soon._
+
+### 🔴 Hard
+
+_Coming soon._
+
+### 🟣 Insane
+
+_Coming soon._
 
 ## Structure
 
