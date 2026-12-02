@@ -1,6 +1,11 @@
 # Local-only writing template (not published)
 template.md
 
+# Raw evidence / Obsidian vault (local only, never pushed)
+Source/
+source/
+.obsidian/
+
 # OS / editor
 .DS_Store
 Thumbs.db

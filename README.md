@@ -8,7 +8,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 | Machine | OS | Difficulty | Date | Link |
 |---------|----|------------|------|------|
-| _Example (placeholder)_ | Linux | Easy | YYYY-MM-DD | [Write-up](Easy/Example/README.md) |
+| Cap | Linux | Easy | 2026-12-02 | [Write-up](Easy/Cap/README.md) |
 
 ## Structure
 
