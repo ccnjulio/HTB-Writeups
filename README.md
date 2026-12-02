@@ -6,7 +6,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 1** · 🟢 Easy: 1 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 2** · 🟢 Easy: 2 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Click a machine name to open its write-up.
 
@@ -15,6 +15,7 @@ Click a machine name to open its write-up.
 | Machine | OS | Date | Key techniques |
 |---------|----|------|----------------|
 | [Cap](Easy/Cap/README.md) | Linux | 2026-12-02 | IDOR, PCAP analysis, Linux capabilities |
+| [Jerry](Easy/Jerry/README.md) | Windows | 2026-12-02 | Tomcat Manager default creds, WAR deploy RCE |
 
 ### 🟡 Medium
 
