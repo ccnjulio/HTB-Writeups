@@ -6,7 +6,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 4** · 🟢 Easy: 4 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 5** · 🟢 Easy: 5 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Click a machine name to open its write-up.
 
@@ -15,6 +15,7 @@ Click a machine name to open its write-up.
 | Machine | OS | Date | Key techniques |
 |---------|----|------|----------------|
 | [Cap](Easy/Cap/README.md) | Linux | 2026-12-02 | IDOR, PCAP analysis, Linux capabilities |
+| [Devvortex](Easy/Devvortex/README.md) | Linux | 2026-12-04 | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
 | [GoodGames](Easy/GoodGames/README.md) | Linux | 2026-12-03 | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
 | [Jerry](Easy/Jerry/README.md) | Windows | 2026-12-02 | Tomcat Manager default creds, WAR deploy RCE |
 | [Sau](Easy/Sau/README.md) | Linux | 2026-12-02 | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
