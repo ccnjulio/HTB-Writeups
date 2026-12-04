@@ -13,6 +13,8 @@
 
 A hidden virtual host `dev.devvortex.htb` runs **Joomla 4.2.6**, which is affected by **CVE-2023-23752**, an unauthenticated information-disclosure flaw that leaks the database credentials through the REST API. Those credentials unlock the Joomla administrator panel, where a writable template (`error.php`) is turned into a PHP webshell for a reverse shell as `www-data`. Reusing the leaked MySQL login dumps the `users` table; cracking the `logan` bcrypt hash gives SSH access and the user flag. For root, `logan` may run `apport-cli` as root, and its pager (**CVE-2023-1326**) is escaped to spawn a root shell.
 
+> **Attack path:** Vhost fuzzing → Joomla CVE-2023-23752 creds leak → template webshell → MySQL dump + bcrypt crack → SSH as `logan` → `sudo apport-cli` pager escape (CVE-2023-1326) → root
+
 ## Enumeration
 
 ```bash

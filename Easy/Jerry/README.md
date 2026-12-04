@@ -13,6 +13,8 @@
 
 The only open port runs Apache Tomcat 7.0.88. The Tomcat Manager is reachable with the well-known default credentials `tomcat:s3cret`, which allows deploying a WAR application. Uploading a malicious WAR reverse shell yields code execution, and because Tomcat runs as `nt authority\system`, that shell is already SYSTEM — both flags are read directly, with no privilege escalation needed.
 
+> **Attack path:** Tomcat Manager default creds (`tomcat:s3cret`) → malicious WAR deploy → reverse shell as `nt authority\system`
+
 ## Enumeration
 
 Full TCP port scan, then a service and script scan on the single open port:

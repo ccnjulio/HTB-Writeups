@@ -8,17 +8,19 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 **Total: 5** · 🟢 Easy: 5 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
-Machines are listed in the order I solved them. Click a machine name to open its write-up.
+Machines are listed in the order I solved them. Click a machine name to open its write-up. Each write-up opens with a one-line **attack path** summarizing the full chain.
+
+✅ **OSCP-like:** the machine is on [TJ Null's OSCP preparation list](https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/) (NetSecFocus Trophy Room, PWK V3 section).
 
 ### 🟢 Easy
 
-| Date | Machine | OS | Key techniques |
-|------|---------|----|----------------|
-| 2026-12-02 | [Cap](Easy/Cap/README.md) | Linux | IDOR, PCAP analysis, Linux capabilities |
-| 2026-12-02 | [Jerry](Easy/Jerry/README.md) | Windows | Tomcat Manager default creds, WAR deploy RCE |
-| 2026-12-02 | [Sau](Easy/Sau/README.md) | Linux | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
-| 2026-12-03 | [GoodGames](Easy/GoodGames/README.md) | Linux | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
-| 2026-12-04 | [Devvortex](Easy/Devvortex/README.md) | Linux | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
+| Date | Machine | OS | OSCP-like | Key techniques |
+|------|---------|----|:---------:|----------------|
+| 2026-12-02 | [Cap](Easy/Cap/README.md) | Linux |  | IDOR, PCAP analysis, Linux capabilities |
+| 2026-12-02 | [Jerry](Easy/Jerry/README.md) | Windows |  | Tomcat Manager default creds, WAR deploy RCE |
+| 2026-12-02 | [Sau](Easy/Sau/README.md) | Linux | ✅ | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
+| 2026-12-03 | [GoodGames](Easy/GoodGames/README.md) | Linux |  | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
+| 2026-12-04 | [Devvortex](Easy/Devvortex/README.md) | Linux |  | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
 
 ### 🟡 Medium
 

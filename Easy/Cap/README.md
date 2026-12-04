@@ -13,6 +13,8 @@
 
 A Gunicorn "Security Dashboard" lets any user capture and download network traffic as PCAP files, referenced by a sequential ID. Changing the ID (IDOR) exposes an older capture containing a cleartext FTP login for `nathan`, and the same password works over SSH. For root, `python3.8` has the `cap_setuid` capability, which allows spawning a root shell.
 
+> **Attack path:** Web dashboard IDOR → PCAP with cleartext FTP creds → SSH as `nathan` (password reuse) → `cap_setuid` on `python3.8` → root
+
 ## Enumeration
 
 Full TCP port scan, then service and script scan on the open ports:

@@ -13,6 +13,8 @@
 
 The only exposed service is a **Flask** web app on port `80`. Its login form is vulnerable to a **SQL injection authentication bypass**, and `sqlmap` dumps the `main.user` table, where the admin's MD5 password hash cracks to **`superadministrator`**. A hidden admin subdomain, `internal-administration.goodgames.htb`, runs a **Jinja2** dashboard whose profile form is affected by **server-side template injection (SSTI)**, giving remote code execution as **root inside a Docker container**. The user flag lives in that container. Escaping to the host relies on the `/home/augustus` directory being shared between container and host: SSH into the host as `augustus` (password reuse), then use the container's root access to drop a **SUID `bash`** into that shared directory and run it on the host for a root shell.
 
+> **Attack path:** SQLi auth bypass → `sqlmap` dump + MD5 crack → admin vhost → Jinja2 SSTI → root in Docker container → SSH as `augustus` on host (password reuse) → SUID `bash` via shared mount → root
+
 ## Enumeration
 
 Full TCP SYN scan across all ports:

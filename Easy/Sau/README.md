@@ -13,6 +13,8 @@
 
 Port `55555` runs **request-baskets 1.2.1**, which is vulnerable to a server-side request forgery (SSRF) flaw, **CVE-2023-27163**. By pointing a basket's forward URL at the box's own loopback interface, the proxied response exposes an internal **Maltrail v0.53** service that is firewalled from the outside. Maltrail v0.53 has an unauthenticated command injection in its login endpoint, which yields a reverse shell as the user `puma`. For root, `puma` may run `sudo systemctl status trail.service`; systemctl pages long output through `less` **as root** without dropping privileges (**CVE-2023-26604**), and escaping the pager spawns a root shell.
 
+> **Attack path:** request-baskets SSRF (CVE-2023-27163) → internal Maltrail v0.53 → unauthenticated command injection → shell as `puma` → `sudo systemctl` pager escape (CVE-2023-26604) → root
+
 ## Enumeration
 
 Full TCP SYN scan across all ports:
