@@ -8,17 +8,17 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 **Total: 5** · 🟢 Easy: 5 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
-Click a machine name to open its write-up.
+Machines are listed newest first. Click a machine name to open its write-up.
 
 ### 🟢 Easy
 
-| Machine | OS | Date | Key techniques |
-|---------|----|------|----------------|
-| [Cap](Easy/Cap/README.md) | Linux | 2026-12-02 | IDOR, PCAP analysis, Linux capabilities |
-| [Devvortex](Easy/Devvortex/README.md) | Linux | 2026-12-04 | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
-| [GoodGames](Easy/GoodGames/README.md) | Linux | 2026-12-03 | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
-| [Jerry](Easy/Jerry/README.md) | Windows | 2026-12-02 | Tomcat Manager default creds, WAR deploy RCE |
-| [Sau](Easy/Sau/README.md) | Linux | 2026-12-02 | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
+| Date | Machine | OS | Key techniques |
+|------|---------|----|----------------|
+| 2026-12-04 | [Devvortex](Easy/Devvortex/README.md) | Linux | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
+| 2026-12-03 | [GoodGames](Easy/GoodGames/README.md) | Linux | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
+| 2026-12-02 | [Sau](Easy/Sau/README.md) | Linux | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
+| 2026-12-02 | [Jerry](Easy/Jerry/README.md) | Windows | Tomcat Manager default creds, WAR deploy RCE |
+| 2026-12-02 | [Cap](Easy/Cap/README.md) | Linux | IDOR, PCAP analysis, Linux capabilities |
 
 ### 🟡 Medium
 
