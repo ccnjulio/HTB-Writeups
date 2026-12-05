@@ -6,7 +6,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 5** · 🟢 Easy: 5 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 6** · 🟢 Easy: 6 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Machines are listed in the order I solved them. Click a machine name to open its write-up. Each write-up opens with a one-line **attack path** summarizing the full chain.
 
@@ -21,6 +21,7 @@ Machines are listed in the order I solved them. Click a machine name to open its
 | 2026-12-02 | [Sau](Easy/Sau/README.md) | Linux | ✅ | SSRF (CVE-2023-27163), Maltrail RCE, systemctl pager escape (CVE-2023-26604) |
 | 2026-12-03 | [GoodGames](Easy/GoodGames/README.md) | Linux |  | SQLi auth bypass, SSTI RCE, Docker escape via SUID bash |
 | 2026-12-04 | [Devvortex](Easy/Devvortex/README.md) | Linux |  | Vhost enum, Joomla info disclosure (CVE-2023-23752), apport-cli pager escape (CVE-2023-1326) |
+| 2026-12-05 | [Paper](Easy/Paper/README.md) | Linux |  | WordPress draft disclosure (CVE-2019-17671), chatbot file read, password reuse, polkit (CVE-2021-3560) |
 
 ### 🟡 Medium
 
