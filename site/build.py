@@ -28,7 +28,7 @@ SITE = ROOT / "site"
 BUILD = SITE / ".build"
 DOCS = BUILD / "docs"
 
-DIFFICULTIES = ["Easy", "Medium", "Hard", "Insane"]
+DIFFICULTIES = ["Insane", "Hard", "Medium", "Easy"]  # hardest first on the site
 
 
 
@@ -166,29 +166,30 @@ description: "{machine.name} ({machine.difficulty} {machine.os}) penetration tes
 
 def render_home(machines: list[Machine]) -> str:
     counts = {d: sum(m.difficulty == d for m in machines) for d in DIFFICULTIES}
-    oses = sorted({m.os for m in machines})
     stats = "".join(
         f'<div class="stat stat-{d.lower()}"><span class="stat-num">{counts[d]}</span><span class="stat-label">{d}</span></div>'
         for d in DIFFICULTIES
     )
-    diff_buttons = "".join(
-        f'<button class="filter-btn" data-filter="difficulty" data-value="{d.lower()}">{d}</button>'
-        for d in DIFFICULTIES
-        if counts[d]
-    )
-    os_buttons = "".join(
-        f'<button class="filter-btn" data-filter="os" data-value="{o.lower()}">{o}</button>' for o in oses
-    )
-    cards = []
-    for m in sorted(machines, key=lambda x: x.date, reverse=True):
-        search = " ".join([m.name, m.os, m.difficulty, m.techniques, m.attack_path]).lower()
-        oscp = '<span class="chip chip-oscp">OSCP-like</span>' if m.oscp else ""
-        cards.append(
-            f"""<a class="machine-card card-{m.difficulty.lower()}" href="{m.slug}/" data-difficulty="{m.difficulty.lower()}" data-os="{m.os.lower()}" data-oscp="{str(m.oscp).lower()}" data-search="{html.escape(search)}">
-<div class="card-top"><div><div class="card-name">{m.name}</div><div class="card-sub">{m.os} · {m.date}</div></div></div>
-<div class="chips"><span class="chip chip-{m.difficulty.lower()}">{m.difficulty}</span>{oscp}</div>
+    sections = []
+    for d in DIFFICULTIES:
+        cards = []
+        for m in sorted((x for x in machines if x.difficulty == d), key=lambda x: x.date, reverse=True):
+            oscp = '<span class="chip chip-oscp">OSCP-like</span>' if m.oscp else ""
+            cards.append(
+                f"""<a class="machine-card card-{d.lower()}" href="{m.slug}/">
+<div class="card-name">{m.name}</div><div class="card-sub">{m.os} · {m.date}</div>
+<div class="chips"><span class="chip chip-{d.lower()}">{d}</span>{oscp}</div>
 <p class="card-tech">{md_inline(m.techniques)}</p>
 </a>"""
+            )
+        body = (
+            f'<div class="machine-grid">\n{chr(10).join(cards)}\n</div>'
+            if cards
+            else '<p class="section-empty">No machines yet.</p>'
+        )
+        sections.append(
+            f'<section class="difficulty-section">\n<h2 class="section-title title-{d.lower()}">{d} '
+            f'<span class="section-count">{counts[d]}</span></h2>\n{body}\n</section>'
         )
     return f"""---
 title: Julio Nunes · Hack The Box Write-ups
@@ -208,17 +209,7 @@ hide:
 <div class="stats"><div class="stat stat-total"><span class="stat-num">{len(machines)}</span><span class="stat-label">Machines rooted</span></div>{stats}</div>
 </div>
 
-<div class="filters">
-<input type="search" id="machine-search" placeholder="Filter by name or technique (e.g. SSTI, CVE-2021-3560)" aria-label="Filter machines">
-<div class="filter-row"><span class="filter-label">Difficulty</span><button class="filter-btn active" data-filter="difficulty" data-value="all">All</button>{diff_buttons}</div>
-<div class="filter-row"><span class="filter-label">OS</span><button class="filter-btn active" data-filter="os" data-value="all">All</button>{os_buttons}</div>
-<div class="filter-row"><label class="oscp-toggle"><input type="checkbox" id="oscp-only"> OSCP-like only</label></div>
-</div>
-
-<div class="machine-grid">
-{chr(10).join(cards)}
-</div>
-<p id="no-results" hidden>No machine matches these filters.</p>
+{chr(10).join(sections)}
 
 <p class="disclaimer">All targets are intentionally vulnerable lab machines; only retired Hack The Box machines are published, in line with the platform's content policy. These write-ups are for educational purposes; do not use these techniques against systems you are not authorized to test. <strong>OSCP-like</strong> marks machines on <a href="https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/">TJ Null's OSCP preparation list</a>.</p>
 """
