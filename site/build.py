@@ -28,7 +28,7 @@ SITE = ROOT / "site"
 BUILD = SITE / ".build"
 DOCS = BUILD / "docs"
 
-DIFFICULTIES = ["Insane", "Hard", "Medium", "Easy"]  # hardest first on the site
+DIFFICULTIES = ["Easy", "Medium", "Hard", "Insane"]
 
 
 
@@ -242,6 +242,7 @@ def main() -> None:
         "INHERIT: ../mkdocs.yml\n"
         "docs_dir: docs\n"
         "site_dir: site\n"
+        "theme:\n  name: material\n  custom_dir: ../overrides\n"
         + "\n".join(nav_lines)
         + "\n",
         encoding="utf-8",
