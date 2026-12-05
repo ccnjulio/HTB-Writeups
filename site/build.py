@@ -169,9 +169,10 @@ def render_home(machines: list[Machine]) -> str:
     stats = "".join(
         f'<div class="stat stat-{d.lower()}"><span class="stat-num">{counts[d]}</span><span class="stat-label">{d}</span></div>'
         for d in DIFFICULTIES
+        if counts[d]  # empty difficulties stay hidden until they have a write-up
     )
     sections = []
-    for d in DIFFICULTIES:
+    for d in (x for x in DIFFICULTIES if counts[x]):
         cards = []
         for m in sorted((x for x in machines if x.difficulty == d), key=lambda x: x.date, reverse=True):
             oscp = '<span class="chip chip-oscp">OSCP-like</span>' if m.oscp else ""
@@ -182,11 +183,7 @@ def render_home(machines: list[Machine]) -> str:
 <p class="card-tech">{md_inline(m.techniques)}</p>
 </a>"""
             )
-        body = (
-            f'<div class="machine-grid">\n{chr(10).join(cards)}\n</div>'
-            if cards
-            else '<p class="section-empty">No machines yet.</p>'
-        )
+        body = f'<div class="machine-grid">\n{chr(10).join(cards)}\n</div>'
         sections.append(
             f'<section class="difficulty-section">\n<h2 class="section-title title-{d.lower()}">{d} '
             f'<span class="section-count">{counts[d]}</span></h2>\n{body}\n</section>'

@@ -95,7 +95,6 @@
   font-size: .65rem; font-weight: 600; color: var(--muted); padding: .15rem .5rem;
   border: 1px solid var(--card-border); border-radius: 999px;
 }
-.md-typeset .section-empty { margin: 0; font-size: .72rem; color: var(--md-default-fg-color--lighter); font-style: italic; }
 
 .md-typeset .machine-grid {
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
