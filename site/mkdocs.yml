@@ -55,8 +55,6 @@ extra:
 
 extra_css:
   - assets/stylesheets/extra.css
-extra_javascript:
-  - assets/javascripts/links.js
 
 plugins:
   - search
