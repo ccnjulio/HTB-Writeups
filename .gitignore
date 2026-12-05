@@ -29,3 +29,6 @@ id_rsa*
 # Temp
 *.tmp
 *.log
+
+# Generated GitHub Pages build (site/build.py)
+site/.build/

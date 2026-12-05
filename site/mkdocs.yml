@@ -1,0 +1,81 @@
+# Base configuration for the GitHub Pages site.
+# Do not run mkdocs against this file directly: run `python site/build.py`,
+# which generates the pages from the write-ups and a config that inherits this one.
+site_name: Julio Nunes · Hack The Box Write-ups
+site_description: Hands-on penetration testing write-ups by Julio Nunes, from reconnaissance to root.
+site_author: Julio Nunes
+site_url: https://ccnjulio.github.io/HTB-Writeups/
+repo_url: https://github.com/ccnjulio/HTB-Writeups
+repo_name: ccnjulio/HTB-Writeups
+edit_uri: ""
+copyright: © 2026 Julio Nunes · Lab write-ups for educational purposes only.
+
+theme:
+  name: material
+  font:
+    text: Nunito Sans
+    code: JetBrains Mono
+  icon:
+    logo: material/shield-search
+    repo: fontawesome/brands/github
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ccnjulio
+      name: GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/julio-nunes-sec/
+      name: LinkedIn
+    - icon: simple/hackthebox
+      link: https://profile.hackthebox.com/profile/019d9918-db05-71af-9777-49c24ea5d4c8
+      name: Hack The Box
+
+extra_css:
+  - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/javascripts/filters.js
+
+plugins:
+  - search
+  - glightbox:
+      zoomable: true
+      skip_classes:
+        - no-lightbox
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg

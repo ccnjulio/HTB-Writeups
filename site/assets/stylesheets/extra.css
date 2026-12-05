@@ -1,0 +1,151 @@
+/* ---------- Palette: neutral graphite with a teal accent ---------- */
+:root {
+  --accent: #0f766e;
+  --diff-easy: #15803d;
+  --diff-medium: #b45309;
+  --diff-hard: #b91c1c;
+  --diff-insane: #7e22ce;
+  --md-primary-fg-color: #0d1117;
+  --md-primary-fg-color--light: #161b22;
+  --md-primary-fg-color--dark: #010409;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--accent);
+  --md-typeset-a-color: var(--accent);
+  --card-bg: #ffffff;
+  --card-border: #d8dee4;
+  --muted: #57606a;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --accent: #2dd4bf;
+  --diff-easy: #4ade80;
+  --diff-medium: #fbbf24;
+  --diff-hard: #f87171;
+  --diff-insane: #c084fc;
+  --md-default-bg-color: #0d1117;
+  --md-default-fg-color: #e6edf3;
+  --md-default-fg-color--light: #9da7b3;
+  --md-default-fg-color--lighter: #6e7681;
+  --md-default-fg-color--lightest: #21262d;
+  --md-typeset-color: #c9d1d9;
+  --md-typeset-a-color: var(--accent);
+  --md-accent-fg-color: var(--accent);
+  --md-code-bg-color: #161b22;
+  --md-code-fg-color: #c9d1d9;
+  --md-footer-bg-color: #010409;
+  --md-footer-bg-color--dark: #010409;
+  --card-bg: #161b22;
+  --card-border: #30363d;
+  --muted: #9da7b3;
+}
+.md-header { background-color: #0d1117; border-bottom: 1px solid #30363d; }
+.md-header__button.md-logo .md-icon svg, .md-header__button.md-logo svg { fill: #2dd4bf; }
+.md-typeset h1, .md-typeset h2 { font-weight: 700; }
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3 { color: #f0f6fc; }
+.md-typeset h2 { border-bottom: 1px solid var(--card-border); padding-bottom: .3em; }
+.md-typeset img { border-radius: 6px; border: 1px solid var(--card-border); }
+
+/* ---------- Chips ---------- */
+.md-typeset .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; }
+.md-typeset .chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .66rem; font-weight: 600; line-height: 1;
+  padding: .35rem .6rem; border-radius: 999px;
+  background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color);
+}
+[data-md-color-scheme="default"] .md-typeset .chip { background: #eef1f5; }
+.md-typeset .chip-easy, .md-typeset .chip-medium, .md-typeset .chip-hard, .md-typeset .chip-insane, .md-typeset .chip-oscp { border: 1px solid currentColor; background: transparent !important; }
+.md-typeset .chip .twemoji svg { width: .85em; height: .85em; }
+.md-typeset .chip-easy   { color: var(--diff-easy);   background: color-mix(in srgb, var(--diff-easy) 14%, transparent); }
+.md-typeset .chip-medium { color: var(--diff-medium); background: color-mix(in srgb, var(--diff-medium) 14%, transparent); }
+.md-typeset .chip-hard   { color: var(--diff-hard);   background: color-mix(in srgb, var(--diff-hard) 14%, transparent); }
+.md-typeset .chip-insane { color: var(--diff-insane); background: color-mix(in srgb, var(--diff-insane) 14%, transparent); }
+.md-typeset .chip-oscp   { color: var(--accent); }
+
+/* ---------- Home ---------- */
+.md-typeset .hero { padding: 1.5rem 0 .5rem; }
+.md-typeset .hero h1 { margin: 0 0 .4rem; font-size: 2rem; }
+.md-typeset .hero-sub { color: var(--muted); max-width: 46rem; margin: 0; font-size: .85rem; }
+.md-typeset .stats { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.2rem 0 .5rem; }
+.md-typeset .stat {
+  display: flex; flex-direction: column; min-width: 6.5rem; padding: .6rem .9rem;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px;
+}
+.md-typeset .stat-num { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.md-typeset .stat-label { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.md-typeset .stat-total .stat-num { color: var(--md-typeset-a-color); }
+.md-typeset .stat-easy .stat-num { color: var(--diff-easy); }
+.md-typeset .stat-medium .stat-num { color: var(--diff-medium); }
+.md-typeset .stat-hard .stat-num { color: var(--diff-hard); }
+.md-typeset .stat-insane .stat-num { color: var(--diff-insane); }
+
+.md-typeset .filters { margin: 1.2rem 0 1rem; display: flex; flex-direction: column; gap: .55rem; }
+.md-typeset #machine-search {
+  width: 100%; max-width: 32rem; padding: .55rem .8rem; font: inherit; font-size: .75rem;
+  color: var(--md-default-fg-color); background: var(--card-bg);
+  border: 1px solid var(--card-border); border-radius: 8px; outline: none;
+}
+.md-typeset #machine-search:focus { border-color: var(--md-typeset-a-color); }
+.md-typeset .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .7rem; }
+.md-typeset .filter-label { width: 4.5rem; color: var(--muted); font-weight: 600; }
+.md-typeset .filter-btn {
+  cursor: pointer; font: inherit; font-size: .68rem; padding: .25rem .7rem; border-radius: 999px;
+  color: var(--md-default-fg-color); background: transparent; border: 1px solid var(--card-border);
+}
+.md-typeset .filter-btn:hover { border-color: var(--md-typeset-a-color); }
+.md-typeset .filter-btn.active { background: var(--md-typeset-a-color); border-color: var(--md-typeset-a-color); color: #0d1117; font-weight: 600; }
+[data-md-color-scheme="default"] .md-typeset .filter-btn.active { color: #fff; }
+.md-typeset .oscp-toggle { cursor: pointer; color: var(--muted); display: inline-flex; gap: .35rem; align-items: center; }
+
+.md-typeset .machine-grid {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.md-typeset .machine-card {
+  display: flex; flex-direction: column; gap: .2rem; padding: 1rem;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+  color: var(--md-default-fg-color); transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.md-typeset .machine-card:hover {
+  color: var(--md-default-fg-color); transform: translateY(-2px);
+  border-color: var(--md-typeset-a-color); box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.md-typeset .card-top { display: flex; align-items: center; gap: .75rem; }
+.md-typeset .hero-kicker { margin: 0 0 .3rem; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.md-typeset .hero-links { margin: 1rem 0 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+.md-typeset .hero-links .md-button {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; padding: .45em 1.1em; border-radius: 8px;
+  color: var(--md-default-fg-color); border: 1px solid var(--card-border); background: var(--card-bg);
+}
+.md-typeset .hero-links .md-button:hover { border-color: var(--accent); color: var(--accent); }
+.md-typeset .hero-links .md-button--primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+[data-md-color-scheme="slate"] .md-typeset .hero-links .md-button--primary { color: #0d1117; }
+.md-typeset .hero-links .md-button--primary:hover { color: #fff; filter: brightness(1.1); }
+[data-md-color-scheme="slate"] .md-typeset .hero-links .md-button--primary:hover { color: #0d1117; }
+.md-typeset .hero-links .twemoji svg { width: 1em; height: 1em; fill: currentColor; }
+.md-typeset .chip svg { fill: currentColor; }
+.md-typeset .card-name { font-size: .95rem; font-weight: 700; }
+.md-typeset .card-sub { font-size: .65rem; color: var(--muted); }
+.md-typeset .card-tech { font-size: .68rem; color: var(--muted); margin: .5rem 0 0; line-height: 1.5; }
+.md-typeset .disclaimer { margin-top: 2rem; font-size: .65rem; color: var(--md-default-fg-color--lighter); }
+
+/* ---------- Machine page ---------- */
+.md-typeset .machine-header { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+.md-typeset .machine-header h1 { margin: 0; }
+.md-typeset .attack-path {
+  border-left: 3px solid var(--md-typeset-a-color); background: var(--card-bg);
+  border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin: 0 0 1.5rem;
+}
+.md-typeset .attack-path-label {
+  font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--md-typeset-a-color); margin-bottom: .2rem;
+}
+.md-typeset .attack-path p { margin: 0; font-size: .75rem; line-height: 1.7; }
+
+/* Difficulty accent bar on cards and machine header */
+.md-typeset .machine-card { border-left: 3px solid var(--card-accent); }
+.md-typeset .card-easy { --card-accent: var(--diff-easy); }
+.md-typeset .card-medium { --card-accent: var(--diff-medium); }
+.md-typeset .card-hard { --card-accent: var(--diff-hard); }
+.md-typeset .card-insane { --card-accent: var(--diff-insane); }

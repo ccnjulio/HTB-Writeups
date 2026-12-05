@@ -1,5 +1,7 @@
 # HTB-Writeups
 
+**🌐 Browse the write-ups on the website: [ccnjulio.github.io/HTB-Writeups](https://ccnjulio.github.io/HTB-Writeups/)**
+
 Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/) machines I have solved. Each write-up documents the path from enumeration to root: the tools, the reasoning, and the lessons learned along the way.
 
 > **Disclaimer:** These write-ups are for educational purposes only and cover intentionally vulnerable lab machines on the Hack The Box platform. Only retired machines are published, in line with HTB's content policy. Do not use these techniques against systems you are not authorized to test.
