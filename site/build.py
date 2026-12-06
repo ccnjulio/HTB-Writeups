@@ -148,6 +148,8 @@ def render_machine(machine: Machine) -> str:
         )
     header = f"""---
 title: {machine.name}
+hide:
+  - toc
 description: "{machine.name} ({machine.difficulty} {machine.os}) penetration testing write-up by Julio Nunes: {machine.techniques}"
 ---
 
@@ -164,6 +166,51 @@ description: "{machine.name} ({machine.difficulty} {machine.os}) penetration tes
     return header + machine.body
 
 
+# Keyword -> skill tag shown in "Techniques practiced" (matched against key techniques + attack path).
+SKILLS = [  # (tag, phase, keywords)
+    ("Virtual host enumeration", "Enumeration", ["vhost"]),
+    ("Traffic analysis (PCAP)", "Enumeration", ["pcap"]),
+    ("File read / info disclosure", "Enumeration", ["file read", "disclosure"]),
+    ("SQL injection", "Initial access", ["sqli", "sql injection"]),
+    ("SSTI", "Initial access", ["ssti"]),
+    ("SSRF", "Initial access", ["ssrf"]),
+    ("IDOR", "Initial access", ["idor"]),
+    ("Command injection / RCE", "Initial access", ["command injection", "rce"]),
+    ("Public CVE exploitation", "Initial access", ["cve-"]),
+    ("Password cracking", "Initial access", ["crack"]),
+    ("Credential reuse", "Initial access", ["password reuse", "default creds"]),
+    ("Sudo misconfiguration", "Privilege escalation", ["sudo"]),
+    ("Linux capabilities", "Privilege escalation", ["capabilit"]),
+    ("Container escape", "Privilege escalation", ["docker"]),
+]
+PHASES = ["Enumeration", "Initial access", "Privilege escalation"]
+
+
+def skill_counts(machines: list[Machine]) -> list[tuple[str, str, int]]:
+    found = []
+    for name, phase, keys in SKILLS:
+        n = sum(any(k in (m.techniques + " " + m.attack_path).lower() for k in keys) for m in machines)
+        if n:
+            found.append((name, phase, n))
+    for os_name in sorted({m.os for m in machines}):
+        found.append((f"{os_name} privilege escalation", "Privilege escalation", sum(m.os == os_name for m in machines)))
+    return sorted(found, key=lambda x: -x[2])
+
+
+def render_skills(machines: list[Machine]) -> str:
+    """'Techniques practiced' block, grouped by attack phase."""
+    found = skill_counts(machines)
+    cols = []
+    for ph in PHASES:
+        items = "".join(f'<li>{html.escape(n)} <span class="sp-n">{c}</span></li>' for n, p, c in found if p == ph)
+        if items:
+            cols.append(f'<div class="sp-col"><div class="sp-title">{ph}</div><ul>{items}</ul></div>')
+    return (
+        '<div class="skills-phases"><div class="skills-label">Techniques practiced</div>'
+        f'<div class="sp-grid">{"".join(cols)}</div></div>'
+    )
+
+
 def render_home(machines: list[Machine]) -> str:
     counts = {d: sum(m.difficulty == d for m in machines) for d in DIFFICULTIES}
     stats = "".join(
@@ -177,10 +224,11 @@ def render_home(machines: list[Machine]) -> str:
         for m in sorted((x for x in machines if x.difficulty == d), key=lambda x: x.date, reverse=True):
             oscp = '<span class="chip chip-oscp">OSCP-like</span>' if m.oscp else ""
             cards.append(
-                f"""<a class="machine-card card-{d.lower()}" href="{m.slug}/">
-<div class="card-name">{m.name}</div><div class="card-sub">{m.os} · {m.date}</div>
-<div class="chips"><span class="chip chip-{d.lower()}">{d}</span>{oscp}</div>
+                f"""<a class="machine-card card-{d.lower()}{' is-oscp' if m.oscp else ''}" href="{m.slug}/" aria-label="Read the {m.name} write-up">
+<div class="card-name">{m.name}</div>
+<div class="card-meta"><span class="card-sub">{os_icon(m.os)} {m.os} · {m.date}</span><span class="chips">{oscp}</span></div>
 <p class="card-tech">{md_inline(m.techniques)}</p>
+<div class="card-foot"><span class="card-kicker">HTB machine write-up</span><span class="card-cta">Read write-up {icon("material/arrow-right")}</span></div>
 </a>"""
             )
         body = f'<div class="machine-grid">\n{chr(10).join(cards)}\n</div>'
@@ -198,15 +246,18 @@ hide:
 <div class="hero" markdown>
 <p class="hero-kicker">Julio Nunes · Offensive Security</p>
 <h1>Hack The Box write-ups</h1>
+<p class="hero-about">I'm <strong>Julio Nunes</strong>, an offensive security professional looking for my first role in penetration testing. <a href="https://www.linkedin.com/in/julio-nunes-sec/">Connect with me on LinkedIn →</a></p>
 <p class="hero-sub">My own hands-on write-ups of vulnerable lab machines I have compromised end to end. Each one documents my methodology from reconnaissance to full system compromise: the commands, the reasoning behind every step, and what I learned. Labs are retired machines from the Hack The Box platform.</p>
-<div class="hero-links">
-<a class="md-button md-button--primary" href="https://www.linkedin.com/in/julio-nunes-sec/">{icon("fontawesome/brands/linkedin")} LinkedIn</a>
-<a class="md-button" href="https://github.com/ccnjulio">{icon("fontawesome/brands/github")} GitHub</a>
-</div>
 <div class="stats"><div class="stat stat-total"><span class="stat-num">{len(machines)}</span><span class="stat-label">Machines rooted</span></div>{stats}</div>
+{render_skills(machines)}
 </div>
 
+<div class="writeups">
+<input type="checkbox" id="oscp-only" class="oscp-toggle-input">
+<div class="writeups-bar"><label for="oscp-only" class="oscp-toggle">Show only OSCP-like machines</label></div>
+
 {chr(10).join(sections)}
+</div>
 
 <p class="disclaimer">All targets are intentionally vulnerable lab machines; only retired Hack The Box machines are published, in line with the platform's content policy. These write-ups are for educational purposes; do not use these techniques against systems you are not authorized to test. <strong>OSCP-like</strong> marks machines on <a href="https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/">TJ Null's OSCP preparation list</a>.</p>
 """
@@ -230,11 +281,13 @@ def main() -> None:
 
     (DOCS / "index.md").write_text(render_home(machines), encoding="utf-8")
 
-    nav_lines = ["nav:", "  - Home: index.md"]
+    # Left menu: Home, then a "Machine write-ups" section with one collapsible group per
+    # difficulty (newest first). New write-ups appear here automatically.
+    nav_lines = ["nav:", "  - Home: index.md", "  - Machine write-ups:"]
     for d in DIFFICULTIES:
         if nav[d]:
-            nav_lines.append(f"  - {d}:")
-            nav_lines += [f"      - {name}: {path}" for name, path in nav[d]]
+            nav_lines.append(f"      - {d} ({len(nav[d])}):")
+            nav_lines += [f"          - {name}: {path}" for name, path in reversed(nav[d])]
     (BUILD / "mkdocs.yml").write_text(
         "INHERIT: ../mkdocs.yml\n"
         "docs_dir: docs\n"
