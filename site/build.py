@@ -184,6 +184,7 @@ SKILLS = [  # (tag, phase, keywords)
     ("Container escape", "Privilege escalation", ["docker"]),
 ]
 PHASES = ["Enumeration", "Initial access", "Privilege escalation"]
+TOP_SKILLS_PER_PHASE = 5  # keep the home block compact as write-ups grow
 
 
 def skill_counts(machines: list[Machine]) -> list[tuple[str, str, int]]:
@@ -194,7 +195,7 @@ def skill_counts(machines: list[Machine]) -> list[tuple[str, str, int]]:
             found.append((name, phase, n))
     for os_name in sorted({m.os for m in machines}):
         found.append((f"{os_name} privilege escalation", "Privilege escalation", sum(m.os == os_name for m in machines)))
-    return sorted(found, key=lambda x: -x[2])
+    return sorted(found, key=lambda x: (-x[2], x[0].lower()))
 
 
 def render_skills(machines: list[Machine]) -> str:
@@ -202,7 +203,8 @@ def render_skills(machines: list[Machine]) -> str:
     found = skill_counts(machines)
     cols = []
     for ph in PHASES:
-        items = "".join(f'<li>{html.escape(n)} <span class="sp-n">{c}</span></li>' for n, p, c in found if p == ph)
+        top = [(n, c) for n, p, c in found if p == ph][:TOP_SKILLS_PER_PHASE]
+        items = "".join(f'<li>{html.escape(n)} <span class="sp-n">{c}</span></li>' for n, c in top)
         if items:
             cols.append(f'<div class="sp-col"><div class="sp-title">{ph}</div><ul>{items}</ul></div>')
     return (
