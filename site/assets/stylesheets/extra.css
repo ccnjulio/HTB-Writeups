@@ -234,3 +234,14 @@
 .md-typeset .skills-phases li { margin: 0 0 .15rem; font-size: .63rem; }
 .md-typeset .sp-n { color: var(--muted); font-size: .55rem; margin-left: .2rem; }
 @media (max-width: 44em) { .md-typeset .sp-grid { grid-template-columns: 1fr; gap: .6rem; } }
+
+/* ---------- Left menu: "OSCP" tag next to OSCP-like machines (page front matter "status: oscp") ---------- */
+.md-nav__link .md-status--oscp { flex-shrink: 0; margin-left: .4rem; }
+.md-status--oscp:after {
+  content: "OSCP"; width: auto; height: auto;
+  -webkit-mask-image: none; mask-image: none; background: transparent;
+  font-size: .5rem; font-weight: 700; letter-spacing: .03em; line-height: 1;
+  padding: .16rem .3rem; border-radius: 3px; vertical-align: middle;
+  color: var(--accent); border: 1px solid currentColor; opacity: .85;
+}
+.md-status--oscp:hover:after { background: transparent; opacity: 1; }

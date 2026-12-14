@@ -42,6 +42,8 @@ theme:
 
 extra:
   generator: false
+  status:
+    oscp: OSCP-like (on TJ Null's OSCP preparation list)
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ccnjulio

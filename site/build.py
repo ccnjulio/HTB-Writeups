@@ -146,9 +146,12 @@ def render_machine(machine: Machine) -> str:
             '<div class="attack-path"><div class="attack-path-label">Attack path</div>'
             f"<p>{md_inline(machine.attack_path)}</p></div>"
         )
+    # "status: oscp" makes MkDocs Material add a marker next to this page in the left menu
+    # (styled as an "OSCP" tag in extra.css; tooltip text comes from extra.status in mkdocs.yml).
+    status = "status: oscp\n" if machine.oscp else ""
     header = f"""---
 title: {machine.name}
-hide:
+{status}hide:
   - toc
 description: "{machine.name} ({machine.difficulty} {machine.os}) penetration testing write-up by Julio Nunes: {machine.techniques}"
 ---
