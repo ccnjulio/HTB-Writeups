@@ -8,7 +8,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 9** · 🟢 Easy: 9 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 10** · 🟢 Easy: 10 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Machines are listed in the order I solved them. Click a machine name to open its write-up. Each write-up opens with a one-line **attack path** summarizing the full chain.
 
@@ -27,6 +27,7 @@ Machines are listed in the order I solved them. Click a machine name to open its
 | 2026-12-07 | [Writeup](Easy/Writeup/README.md) | Linux |  | CMS Made Simple SQLi (CVE-2019-9053), salted MD5 crack, `staff` group PATH hijack |
 | 2026-12-08 | [Precious](Easy/Precious/README.md) | Linux |  | pdfkit command injection (CVE-2022-25765), Bundler config creds, Ruby YAML deserialization |
 | 2026-12-09 | [BoardLight](Easy/BoardLight/README.md) | Linux | ✅ | Vhost enum, Dolibarr code injection (CVE-2023-30253), password reuse, Enlightenment SUID (CVE-2022-37706) |
+| 2026-12-14 | [Driver](Easy/Driver/README.md) | Windows |  | HTTP Basic default creds, SCF SMB hash capture, NetNTLMv2 crack, PrintNightmare (CVE-2021-1675) |
 
 ### 🟡 Medium
 
