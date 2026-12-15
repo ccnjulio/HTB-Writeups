@@ -1,0 +1,135 @@
+# Social card (link preview on LinkedIn, X, Slack...) for the site's pages.
+# Rendered by the MkDocs Material "social" plugin at build time, 1200x630.
+# Per-page values come from the "card" front matter written by site/build.py:
+#   card.label   e.g. "EASY · WINDOWS · OSCP-LIKE"
+#   card.color   difficulty color (accent stripe and label)
+#   card.detail  key techniques (or the site tagline on the home page)
+
+definitions:
+
+  - &title >-
+    {{ page.meta.get("card", {}).get("title", page.meta.get("title", page.title)) }}
+
+  - &label >-
+    {{ page.meta.get("card", {}).get("label", "") }}
+
+  - &color >-
+    {{ page.meta.get("card", {}).get("color", "#2dd4bf") }}
+
+  - &detail >-
+    {{ page.meta.get("card", {}).get("detail", config.site_description) }}
+
+  - &description >-
+    {{ page.meta.get("description", config.site_description) | x }}
+
+  - &og_title >-
+    {%- if page.is_homepage -%}
+      {{ config.site_name }}
+    {%- else -%}
+      {{ page.meta.get("title", page.title) }} · Hack The Box write-up by Julio Nunes
+    {%- endif -%}
+
+tags:
+  og:type: website
+  og:site_name: "{{ config.site_name }}"
+  og:title: *og_title
+  og:description: *description
+  og:image: "{{ image.url }}"
+  og:image:type: "{{ image.type }}"
+  og:image:width: "{{ image.width }}"
+  og:image:height: "{{ image.height }}"
+  og:url: "{{ page.canonical_url }}"
+  twitter:card: summary_large_image
+  twitter:title: *og_title
+  twitter:description: *description
+  twitter:image: "{{ image.url }}"
+
+size: { width: 1200, height: 630 }
+layers:
+
+  # Page background (same as the site's dark theme)
+  - background:
+      color: "#1b1f25"
+
+  # Accent stripe in the difficulty color
+  - size: { width: 16, height: 630 }
+    offset: { x: 0, y: 0 }
+    background:
+      color: *color
+
+  # Logo + brand
+  - size: { width: 52, height: 52 }
+    offset: { x: 80, y: 64 }
+    icon:
+      value: material/shield-search
+      color: "#2dd4bf"
+  - size: { width: 900, height: 34 }
+    offset: { x: 148, y: 72 }
+    typography:
+      content: Julio Nunes · Offensive Security
+      color: "#b4b6b9"
+      font:
+        family: Nunito Sans
+        style: SemiBold
+
+  # Machine name
+  - size: { width: 1040, height: 150 }
+    offset: { x: 76, y: 160 }
+    typography:
+      content: *title
+      align: start
+      color: "#f0f6fc"
+      overflow: shrink
+      line:
+        amount: 1
+        height: 1.2
+      font:
+        family: Nunito Sans
+        style: ExtraBold
+
+  # Difficulty · OS · OSCP-like
+  - size: { width: 1040, height: 36 }
+    offset: { x: 80, y: 330 }
+    typography:
+      content: *label
+      color: *color
+      font:
+        family: Nunito Sans
+        style: Bold
+
+  # Key techniques
+  - size: { width: 1040, height: 96 }
+    offset: { x: 80, y: 392 }
+    typography:
+      content: *detail
+      align: start
+      color: "#d6d6d6"
+      line:
+        amount: 2
+        height: 1.4
+      font:
+        family: Nunito Sans
+        style: Regular
+
+  # Footer: divider, kicker and URL
+  - size: { width: 1040, height: 2 }
+    offset: { x: 80, y: 528 }
+    background:
+      color: "#363d47"
+  - size: { width: 600, height: 30 }
+    offset: { x: 80, y: 556 }
+    typography:
+      content: Hack The Box machine write-ups
+      color: "#7c7c7c"
+      font:
+        family: Nunito Sans
+        style: SemiBold
+  - size: { width: 520, height: 30 }
+    offset: { x: 600, y: 556 }
+    typography:
+      content: ccnjulio.github.io/HTB-Writeups
+      align: end
+      color: "#2dd4bf"
+      font:
+        family: Nunito Sans
+        style: Bold

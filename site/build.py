@@ -29,6 +29,8 @@ BUILD = SITE / ".build"
 DOCS = BUILD / "docs"
 
 DIFFICULTIES = ["Easy", "Medium", "Hard", "Insane"]
+# Dark-theme difficulty colors (same as extra.css), used on the social preview cards.
+CARD_COLORS = {"Easy": "#4ade80", "Medium": "#fbbf24", "Hard": "#f87171", "Insane": "#c084fc"}
 
 
 
@@ -129,6 +131,12 @@ def os_icon(os_name: str) -> str:
     return icon("fontawesome/brands/windows" if "windows" in os_name.lower() else "fontawesome/brands/linux")
 
 
+def plain(text: str) -> str:
+    """Markdown inline -> plain text, quoted for YAML front matter."""
+    text = re.sub(r"[`*]", "", text)
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 def render_machine(machine: Machine) -> str:
     diff = machine.difficulty.lower()
     chips = [
@@ -149,9 +157,17 @@ def render_machine(machine: Machine) -> str:
     # "status: oscp" makes MkDocs Material add a marker next to this page in the left menu
     # (styled as an "OSCP" tag in extra.css; tooltip text comes from extra.status in mkdocs.yml).
     status = "status: oscp\n" if machine.oscp else ""
+    # Social preview card (link preview on LinkedIn etc.), see site/layouts/writeup.yml
+    label = " · ".join([machine.difficulty, machine.os] + (["OSCP-like"] if machine.oscp else [])).upper()
+    card = (
+        "card:\n"
+        f"  label: {plain(label)}\n"
+        f"  color: \"{CARD_COLORS[machine.difficulty]}\"\n"
+        f"  detail: {plain(machine.techniques)}\n"
+    )
     header = f"""---
 title: {machine.name}
-{status}hide:
+{status}{card}hide:
   - toc
 description: "{machine.name} ({machine.difficulty} {machine.os}) penetration testing write-up by Julio Nunes: {machine.techniques}"
 ---
@@ -243,6 +259,11 @@ def render_home(machines: list[Machine]) -> str:
         )
     return f"""---
 title: Julio Nunes · Hack The Box Write-ups
+card:
+  title: Hack The Box write-ups
+  label: "{len(machines)} MACHINES ROOTED · FROM RECON TO ROOT"
+  color: "#2dd4bf"
+  detail: "Hands-on penetration testing write-ups: the commands, the reasoning behind every step, and what I learned."
 hide:
   - navigation
   - toc

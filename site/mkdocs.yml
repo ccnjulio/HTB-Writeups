@@ -60,6 +60,10 @@ extra_css:
 
 plugins:
   - search
+  # Link preview image + Open Graph tags (LinkedIn, X, Slack...); layout in site/layouts/
+  - social:
+      cards_layout_dir: site/layouts  # relative to the repo root, where mkdocs runs
+      cards_layout: writeup
   - glightbox:
       zoomable: true
       skip_classes:
