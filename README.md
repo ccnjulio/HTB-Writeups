@@ -8,7 +8,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 11** · 🟢 Easy: 11 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 12** · 🟢 Easy: 12 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Machines are listed in the order I solved them. Click a machine name to open its write-up. Each write-up opens with a one-line **attack path** summarizing the full chain.
 
@@ -29,6 +29,7 @@ Machines are listed in the order I solved them. Click a machine name to open its
 | 2026-12-09 | [BoardLight](Easy/BoardLight/README.md) | Linux | ✅ | Vhost enum, Dolibarr code injection (CVE-2023-30253), password reuse, Enlightenment SUID (CVE-2022-37706) |
 | 2026-12-14 | [Driver](Easy/Driver/README.md) | Windows |  | HTTP Basic default creds, SCF SMB hash capture, NetNTLMv2 crack, PrintNightmare (CVE-2021-1675) |
 | 2026-12-14 | [Cicada](Easy/Cicada/README.md) | Windows | ✅ | SMB share creds, password spray, AD description leak, SeBackupPrivilege SAM dump, Pass-the-Hash |
+| 2026-12-15 | [TwoMillion](Easy/TwoMillion/README.md) | Linux |  | Obfuscated JS invite API, mass assignment, API command injection, `.env` creds, OverlayFS LPE (CVE-2023-0386) |
 
 ### 🟡 Medium
 
