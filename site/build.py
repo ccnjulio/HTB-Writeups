@@ -257,8 +257,8 @@ def render_home(machines: list[Machine]) -> str:
             f'<section class="difficulty-section">\n<h2 class="section-title title-{d.lower()}">{d} '
             f'<span class="section-count">{counts[d]}</span></h2>\n{body}\n</section>'
         )
+    # No "title:" here: the home page tab title is just the site name (a title equal to it repeated it).
     return f"""---
-title: Julio Nunes · Hack The Box Write-ups
 card:
   title: Hack The Box write-ups
   label: "{len(machines)} MACHINES ROOTED · FROM RECON TO ROOT"
