@@ -166,10 +166,10 @@ kubeletctl exec "cat /root/root/root.txt"       -p nginxt -c nginxt --server 10.
 
 ## Conclusion and lessons learned
 
-SteamCloud is a pure Kubernetes box with no web app or binary to exploit — the whole chain is misconfiguration in the cluster itself:
+SteamCloud is a pure Kubernetes box with no web app or binary to exploit — the whole chain is misconfiguration in the cluster itself. Three links made it work:
 
-- **Anonymous Kubelet (`10250`).** The Kubelet should never accept unauthenticated requests. Here it let us list pods and exec into them with no credentials, which was the entire foothold. Fix: set `--anonymous-auth=false` and require authn/authz on the Kubelet.
-- **Over-permissive service account.** The `default` service account could `create` pods. A workload almost never needs that. Fix: scope RBAC tightly and don't auto-mount the SA token into pods that don't use it.
-- **`hostPath` + privileged pods = node takeover.** Being able to create a pod that mounts `hostPath: /` is equivalent to root on the node. Fix: restrict `hostPath` and privileged pods with Pod Security admission / policies.
+- **Anonymous Kubelet (`10250`).** The Kubelet accepted unauthenticated requests, so we could list pods and exec into them with no credentials. That was the entire foothold.
+- **Over-permissive service account.** The `default` service account could `create` pods — a permission a normal workload almost never needs, and the one that unlocked everything downstream.
+- **`hostPath` + a root container = node takeover.** Being able to create a pod that mounts `hostPath: /` is effectively root on the node: the container's root reaches straight onto the host's disk.
 
-Key takeaway for someone new to Kubernetes: the attack never "broke" anything — it just chained legitimate features (anonymous Kubelet access → a pod's identity → that identity's permission to create pods → a pod that mounts the host). In a cluster, **what an identity is allowed to do matters more than any single exploit**, which is why RBAC and admission control are where the real defense lives.
+Key takeaway for someone new to Kubernetes: the attack never "broke" anything — it just chained legitimate features (anonymous Kubelet access → a pod's identity → that identity's permission to create pods → a pod that mounts the host). In a cluster, **what an identity is allowed to do matters more than any single exploit** — reading `auth can-i --list` was the real turning point of this box.
