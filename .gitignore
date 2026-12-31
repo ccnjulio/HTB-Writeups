@@ -1,0 +1,34 @@
+# Local-only writing template (not published)
+template.md
+
+# Raw evidence / Obsidian vault (local only, never pushed)
+Source/
+source/
+.obsidian/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Scan output and loot (keep out of the public repo)
+nmap/
+*.nmap
+*.gnmap
+*.xml
+loot/
+*.ovpn
+*.kdbx
+*.hash
+id_rsa*
+*.pcap
+
+# Temp
+*.tmp
+*.log
+
+# Generated GitHub Pages build (site/build.py)
+site/.build/
