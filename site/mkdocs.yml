@@ -1,14 +1,14 @@
 # Base configuration for the GitHub Pages site.
 # Do not run mkdocs against this file directly: run `python site/build.py`,
 # which generates the pages from the write-ups and a config that inherits this one.
-site_name: Julio Nunes · Hack The Box Write-ups
-site_description: Hands-on penetration testing write-ups by Julio Nunes, from reconnaissance to root.
-site_author: Julio Nunes
+site_name: z0r4 · Hack The Box Write-ups
+site_description: Hands-on penetration testing write-ups by z0r4, from reconnaissance to root.
+site_author: z0r4
 site_url: https://ccnjulio.github.io/HTB-Writeups/
 repo_url: https://github.com/ccnjulio/HTB-Writeups
 repo_name: ccnjulio/HTB-Writeups
 edit_uri: ""
-copyright: © 2026 Julio Nunes · Lab write-ups for educational purposes only.
+copyright: © 2026 z0r4 · Lab write-ups for educational purposes only.
 
 theme:
   name: material

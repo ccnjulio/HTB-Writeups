@@ -169,7 +169,7 @@ def render_machine(machine: Machine) -> str:
 title: {machine.name}
 {status}{card}hide:
   - toc
-description: "{machine.name} ({machine.difficulty} {machine.os}) penetration testing write-up by Julio Nunes: {machine.techniques}"
+description: "{machine.name} ({machine.difficulty} {machine.os}) penetration testing write-up by z0r4: {machine.techniques}"
 ---
 
 <div class="machine-header" markdown>
@@ -270,9 +270,9 @@ hide:
 ---
 
 <div class="hero" markdown>
-<p class="hero-kicker">Julio Nunes · Offensive Security</p>
+<p class="hero-kicker">z0r4 · Offensive Security</p>
 <h1>Hack The Box write-ups</h1>
-<p class="hero-about">I'm <strong>Julio Nunes</strong>, an offensive security professional looking for my first role in penetration testing. <a href="https://www.linkedin.com/in/julio-nunes-sec/" target="_blank" rel="noopener">Connect with me on LinkedIn →</a></p>
+<p class="hero-about">I'm <strong>z0r4</strong>, an offensive security professional looking for my first role in penetration testing. <a href="https://www.linkedin.com/in/julio-nunes-sec/" target="_blank" rel="noopener">Connect with me on LinkedIn →</a></p>
 <p class="hero-sub">My own hands-on write-ups of vulnerable lab machines I have compromised end to end. Each one documents my methodology from reconnaissance to full system compromise: the commands, the reasoning behind every step, and what I learned. Labs are retired machines from the Hack The Box platform.</p>
 <div class="stats"><div class="stat stat-total"><span class="stat-num">{len(machines)}</span><span class="stat-label">Machines rooted</span></div>{stats}</div>
 {render_skills(machines)}
