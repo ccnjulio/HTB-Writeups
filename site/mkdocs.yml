@@ -48,9 +48,6 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/z0r4-reps
       name: GitHub
-    - icon: fontawesome/brands/linkedin
-      link: https://www.linkedin.com/in/julio-nunes-sec/
-      name: LinkedIn
     - icon: simple/hackthebox
       link: https://profile.hackthebox.com/profile/019d9918-db05-71af-9777-49c24ea5d4c8
       name: Hack The Box
