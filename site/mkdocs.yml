@@ -4,9 +4,9 @@
 site_name: z0r4 · Hack The Box Write-ups
 site_description: Hands-on penetration testing write-ups by z0r4, from reconnaissance to root.
 site_author: z0r4
-site_url: https://ccnjulio.github.io/HTB-Writeups/
-repo_url: https://github.com/ccnjulio/HTB-Writeups
-repo_name: ccnjulio/HTB-Writeups
+site_url: https://z0r4-reps.github.io/HTB-Writeups/
+repo_url: https://github.com/z0r4-reps/HTB-Writeups
+repo_name: z0r4-reps/HTB-Writeups
 edit_uri: ""
 copyright: © 2026 z0r4 · Lab write-ups for educational purposes only.
 
@@ -46,7 +46,7 @@ extra:
     oscp: OSCP-like (on TJ Null's OSCP preparation list)
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ccnjulio
+      link: https://github.com/z0r4-reps
       name: GitHub
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/julio-nunes-sec/

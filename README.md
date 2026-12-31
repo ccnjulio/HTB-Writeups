@@ -1,6 +1,6 @@
 # HTB-Writeups
 
-**🌐 Browse the write-ups on the website: [ccnjulio.github.io/HTB-Writeups](https://ccnjulio.github.io/HTB-Writeups/)**
+**🌐 Browse the write-ups on the website: [z0r4-reps.github.io/HTB-Writeups](https://z0r4-reps.github.io/HTB-Writeups/)**
 
 Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/) machines I have solved. Each write-up documents the path from enumeration to root: the tools, the reasoning, and the lessons learned along the way.
 
