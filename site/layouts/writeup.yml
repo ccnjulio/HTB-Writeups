@@ -127,7 +127,7 @@ layers:
   - size: { width: 520, height: 30 }
     offset: { x: 600, y: 556 }
     typography:
-      content: ccnjulio.github.io/HTB-Writeups
+      content: z0r4-reps.github.io/HTB-Writeups
       align: end
       color: "#2dd4bf"
       font:
