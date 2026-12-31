@@ -26,7 +26,7 @@ definitions:
     {%- if page.is_homepage -%}
       {{ config.site_name }}
     {%- else -%}
-      {{ page.meta.get("title", page.title) }} · Hack The Box write-up by Julio Nunes
+      {{ page.meta.get("title", page.title) }} · Hack The Box write-up by z0r4
     {%- endif -%}
 
 tags:
@@ -66,7 +66,7 @@ layers:
   - size: { width: 900, height: 34 }
     offset: { x: 148, y: 72 }
     typography:
-      content: Julio Nunes · Offensive Security
+      content: z0r4 · Offensive Security
       color: "#b4b6b9"
       font:
         family: Nunito Sans
