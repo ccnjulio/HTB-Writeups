@@ -8,7 +8,7 @@ Personal collection of write-ups for [Hack The Box](https://www.hackthebox.com/)
 
 ## Machines
 
-**Total: 13** · 🟢 Easy: 13 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
+**Total: 14** · 🟢 Easy: 14 · 🟡 Medium: 0 · 🔴 Hard: 0 · 🟣 Insane: 0
 
 Machines are listed in the order I solved them. Click a machine name to open its write-up. Each write-up opens with a one-line **attack path** summarizing the full chain.
 
@@ -31,6 +31,7 @@ Machines are listed in the order I solved them. Click a machine name to open its
 | 2026-12-14 | [Cicada](Easy/Cicada/README.md) | Windows | ✅ | SMB share creds, password spray, AD description leak, SeBackupPrivilege SAM dump, Pass-the-Hash |
 | 2026-12-15 | [TwoMillion](Easy/TwoMillion/README.md) | Linux |  | Obfuscated JS invite API, mass assignment, API command injection, `.env` creds, OverlayFS LPE (CVE-2023-0386) |
 | 2026-12-16 | [SteamCloud](Easy/SteamCloud/README.md) | Linux |  | Anonymous Kubelet API, pod exec RCE, service-account token theft, `hostPath` pod escape to node |
+| 2027-01-01 | [Buff](Easy/Buff/README.md) | Windows |  | Gym Management System 1.0 unauthenticated upload RCE (EDB-48506), Chisel port forward, CloudMe 1.11.2 buffer overflow (EDB-48389) |
 
 ### 🟡 Medium
 
